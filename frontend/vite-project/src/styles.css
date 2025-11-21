@@ -1,0 +1,183 @@
+:root {
+  --bg: #ffffff;
+  --panel: #fafafa;
+  --accent: #0b84ff;
+  --muted: #666;
+  --mono: Menlo, Monaco, "Courier New", monospace;
+}
+
+* { box-sizing: border-box; font-family: Inter, system-ui, Arial, sans-serif; }
+.app-root { height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+.topbar { padding: 12px 20px; background: #0b1221; color: white; display:flex; align-items:center; }
+.brand { font-weight: 700; }
+
+.split { display: flex; flex: 1; height: calc(100vh - 48px); }
+.single { display: block; flex: 1; height: calc(100vh - 48px); }
+.pane { padding: 12px; overflow: auto; }
+.left-pane { width: 100%; transition: width 300ms ease; }
+.right-pane { width: 50%; border-left: 1px solid #e6e6e6; }
+.left-pane + .right-pane { width: 50%; }
+
+.animated .left-pane { transition: width 300ms ease; }
+.animated .right-pane { transition: width 300ms ease; }
+
+.chat-root { display:flex; flex-direction: column; height: 100%; }
+.messages-list { flex: 1; overflow-y: auto; padding-right: 8px; margin-bottom: 8px; }
+.composer input { flex:1; padding: 10px; border-radius:6px; border:1px solid #ddd; }
+.composer button { padding: 10px 16px; border-radius:6px; border:none; background:var(--accent); color:white; }
+
+.msg { margin-bottom: 12px; max-width: 95%; }
+.msg-user { align-self: flex-end; background: #e6f0ff; padding: 12px; border-radius: 10px; }
+.msg-bot { align-self: flex-start; background: #fff; padding: 12px; border-radius: 10px; border:1px solid #eee; }
+
+.msg-text { white-space: pre-wrap; margin-bottom: 8px; }
+
+.code-block-wrapper { position: relative; margin: 8px 0; border: 1px solid #e3e3e3; border-radius: 6px; overflow: hidden; background: #0f1720; color: #e6eef8; }
+.code-toolbar { display:flex; justify-content:space-between; align-items:center; padding:6px 8px; background:#f5f5f7; color: #222; }
+.code-lang { font-size:12px; color:#666; }
+.run-button { background: var(--accent); color: #fff; border: none; padding:6px 10px; border-radius:6px; cursor:pointer; font-weight:600; }
+
+.msg-code { padding: 12px; background: #0d1117; color: #dbeafe; font-family: var(--mono); overflow:auto; max-height: 320px; white-space: pre-wrap; }
+
+.sandbox-root { display:flex; flex-direction: column; gap: 8px; height: 100%; }
+.sandbox-header { display:flex; justify-content:space-between; align-items:center; padding-bottom:4px; }
+.sandbox-controls { display:flex; gap:8px; }
+.editor { font-family: var(--mono); padding: 12px; border: 1px solid #ddd; border-radius: 6px; width:100%; resize: vertical; min-height: 120px; }
+.output-label { font-weight:600; margin-top:6px; }
+.output-area { background:#0b1221; color:#9ff; padding:12px; border-radius:6px; height:220px; overflow:auto; white-space: pre-wrap; }
+.run-btn { background: var(--accent); color: white; padding:8px 12px; border-radius:6px; border:none; cursor:pointer; }
+.close-btn { background:#ddd; color:#222; padding:8px 12px; border-radius:6px; border:none; cursor:pointer; }
+
+/* FIX RUN BUTTON CLICK INTERCEPTION */
+.code-block-wrapper {
+  position: relative;
+}
+
+.code-toolbar {
+  position: relative;
+  z-index: 5;   /* toolbar on top */
+}
+
+.run-button {
+  position: relative;
+  z-index: 10;  /* run button above everything */
+  cursor: pointer !important;
+}
+
+.msg-code {
+  position: relative;
+  z-index: 1;   /* code sits below toolbar */
+  pointer-events: auto;
+}
+
+.code-block-wrapper {
+  margin-top: 12px;
+  border-radius: 8px;
+}
+.run-button:hover {
+  background: #0a6ce8;
+  transform: translateY(-1px);
+}
+
+.right-pane {
+  overflow: hidden !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.sandbox-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.messages-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-bottom: 8px;
+}
+
+.messages-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-bottom: 8px;
+}
+
+/* CHAT CONTAINER */
+.chat-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+/* Message scroll area */
+.messages-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+  margin-bottom: 0; /* important */
+}
+
+/* Sticky bottom input bar — responsive & safe */
+.composer {
+  gap: 10px;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;        /* center the inner container on wide screens */
+  padding: 12px;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  box-shadow: 0 -1px 6px rgba(0,0,0,0.04);
+  /* safe area for mobile */
+  padding-bottom: calc(env(safe-area-inset-bottom) + 12px);
+}
+
+/* inner wrapper keeps composer content constrained */
+.composer-inner {
+  width: 100%;
+  max-width: 1100px;              /* control max width for wide screens */
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* input grows to fill available space, but is still responsive */
+.composer input {
+  flex: 1;
+  min-width: 0;                   /* allow flex truncation on small screens */
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+/* send button */
+.composer button {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ensure messages don't get hidden behind the fixed composer */
+.messages-list {
+  padding-bottom: 84px;  /* should be >= composer height (including safe area) */
+}
